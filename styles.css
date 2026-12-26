@@ -207,6 +207,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* ===== كروت الخدمات ===== */
 .cards { display: grid; gap: 14px; }
+.cards.cards-2 { grid-template-columns: 1fr; }
 .card {
   background: var(--white);
   border: 1px solid var(--line);
@@ -420,6 +421,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* ===== شاشات أكبر ===== */
 @media (min-width: 640px) {
   .cards { grid-template-columns: 1fr 1fr; }
+  .cards.cards-2 { grid-template-columns: 1fr 1fr; }
   .gallery { grid-template-columns: 1fr 1fr; }
   .hero-actions { display: flex; }
   .hero-actions .btn { width: auto; }
