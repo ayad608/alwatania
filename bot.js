@@ -1,6 +1,6 @@
 /* ===== المساعد الآلي — الوطنية للتبريد والتكييف المركزي =====
    بوت بسيط بيشتغل جوه المتصفح، من غير أي خدمة مدفوعة ولا مفتاح API.
-   بيرد من معلومات الموقع نفسه، وبيقرا أصناف المتجر من نفس مجموعة store
+   بيرد من معلومات الموقع نفسه، وبيقرا أصناف المتجر من نفس مجموعة companies/nrc/store
    اللي المتجر بيقرا منها (اسم، كود، مواصفات، توفر — من غير سعر).
    قواعده: مبيقولش سعر، مبيخترعش مواصفة، ومبيقولش صنف مش متوفر إنه متوفر.
    لما ميعرفش بيرد، بيحوّل الزائر على واتساب برسالة فيها اللي هو طالبه. */
@@ -12,7 +12,8 @@
   var P = 'quotes-nr';
   var K = 'AIzaSyAYHmXRlsIWDQcXl0guPznWPHzWSyTHeG0';
   var BASE = 'https://firestore.googleapis.com/v1/projects/' + P + '/databases/(default)/documents';
-  var CACHE_KEY = 'alwatania_bot_items_v1';
+  var STORE = 'companies/nrc/store';
+  var CACHE_KEY = 'alwatania_bot_items_v2';
   var CACHE_MS = 10 * 60 * 1000;
   var MAX_ITEMS = 3;
   var MAP = 'https://maps.app.goo.gl/Krh8SD6jiyCcnrR99';
@@ -121,7 +122,7 @@
   var state = { loaded: false, ok: false, items: [], loading: null };
 
   function fetchItems() {
-    var u = BASE + '/store?key=' + K + '&pageSize=50&orderBy=at desc';
+    var u = BASE + '/' + STORE + '?key=' + K + '&pageSize=50&orderBy=at desc';
     return fetch(u, { cache: 'no-store' }).then(function (r) {
       if (!r.ok) throw new Error('fs ' + r.status);
       return r.json();
