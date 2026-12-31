@@ -6,7 +6,8 @@
   var K = 'AIzaSyAYHmXRlsIWDQcXl0guPznWPHzWSyTHeG0';
   var BASE = 'https://firestore.googleapis.com/v1/projects/' + P + '/databases/(default)/documents';
   var WA = '201024700495';
-  var CACHE_KEY = 'alwatania_store_v1';
+  var STORE = 'companies/nrc/store';   // المتجر بقى جوه الشركة بعد ما البرنامج اتحوّل لشركات
+  var CACHE_KEY = 'alwatania_store_v2';
   var CACHE_MS = 10 * 60 * 1000;
   var CATS = { chiller: 'شيلر', part: 'قطعة غيار', other: 'صنف آخر' };
   var PAGE = 20;
@@ -124,7 +125,7 @@
     var box = document.getElementById('storeStrip');
     if (!box) return;
     var sec = document.getElementById('storeSection');
-    fsPage('store', '', 3).then(function (p) {
+    fsPage(STORE, '', 3).then(function (p) {
       var items = p.items.slice(0, 3);
       if (!items.length) { if (sec) sec.style.display = 'none'; return; }
       box.innerHTML = items.map(cardHTML).join('');
@@ -170,7 +171,7 @@
     function page() {
       if (loading) return;
       loading = true;
-      fsPage('store', token).then(function (p) {
+      fsPage(STORE, token).then(function (p) {
         all = all.concat(p.items);
         token = p.next;
         loading = false;
@@ -223,7 +224,7 @@
     var id = new URLSearchParams(location.search).get('id');
     if (!id) { location.replace('store.html'); return; }
 
-    fsDoc('store', id).then(function (it) {
+    fsDoc(STORE, id).then(function (it) {
       if (!it || !it.name) throw new Error('missing');
       var out = !it.avail;
       document.title = it.name + ' | متجر الوطنية';

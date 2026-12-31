@@ -12,7 +12,8 @@
   var P = 'quotes-nr';
   var K = 'AIzaSyAYHmXRlsIWDQcXl0guPznWPHzWSyTHeG0';
   var BASE = 'https://firestore.googleapis.com/v1/projects/' + P + '/databases/(default)/documents';
-  var CACHE_KEY = 'alwatania_bot_items_v1';
+  var STORE = 'companies/nrc/store';   // نفس المجموعة اللي المتجر بيقرا منها
+  var CACHE_KEY = 'alwatania_bot_items_v2';
   var CACHE_MS = 10 * 60 * 1000;
   var MAX_ITEMS = 3;
   var MAP = 'https://maps.app.goo.gl/Krh8SD6jiyCcnrR99';
@@ -121,7 +122,7 @@
   var state = { loaded: false, ok: false, items: [], loading: null };
 
   function fetchItems() {
-    var u = BASE + '/store?key=' + K + '&pageSize=50&orderBy=at desc';
+    var u = BASE + '/' + STORE + '?key=' + K + '&pageSize=100&orderBy=at desc';
     return fetch(u, { cache: 'no-store' }).then(function (r) {
       if (!r.ok) throw new Error('fs ' + r.status);
       return r.json();
