@@ -43,7 +43,7 @@
 
 .st-count { font-size: 13px; color: var(--muted); margin: 8px 0 14px; }
 
-.st-list { display: grid; gap: 12px; padding-bottom: 34px; }
+.st-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding-bottom: 34px; }
 
 .st-card {
   display: flex;
